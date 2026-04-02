@@ -1,0 +1,238 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.greeting {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.greeting span {
+  background: var(--accent-gradient-vivid);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.date {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roleBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: default;
+}
+
+.admin {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.viewer {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--accent-gradient);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  white-space: nowrap;
+}
+
+.addBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+}
+
+.addBtn:active {
+  transform: translateY(0);
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.themeToggle:hover {
+  border-color: var(--border-glass-hover);
+  color: var(--accent-primary);
+  background: var(--accent-primary-glow);
+}
+
+.exportBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.exportBtn:hover {
+  border-color: var(--border-glass-hover);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* — Mobile role toggle (hidden on desktop) — */
+.mobileRoleToggle {
+  display: none;
+}
+
+/* ===== TABLET ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 20px 24px;
+  }
+
+  .greeting {
+    font-size: 22px;
+  }
+}
+
+/* ===== PHONE ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 16px;
+    gap: 12px;
+  }
+
+  .left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .greeting {
+    font-size: 20px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  .right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Show role toggle on mobile */
+  .mobileRoleToggle {
+    display: flex;
+    background: var(--bg-glass-strong);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    border: 1px solid var(--border-glass);
+    overflow: hidden;
+  }
+
+  .mobileRoleBtn {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+  }
+
+  .mobileRoleBtn.mobileRoleActive {
+    background: var(--accent-gradient);
+    color: white;
+  }
+
+  .addBtn {
+    padding: 10px 14px;
+    font-size: 12px;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .exportBtn {
+    padding: 10px 12px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .exportBtnText {
+    display: none;
+  }
+
+  .roleBadge {
+    display: none;
+  }
+
+  .themeToggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .greeting {
+    font-size: 18px;
+  }
+
+  .addBtn {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .exportBtn {
+    padding: 8px 10px;
+  }
+}
